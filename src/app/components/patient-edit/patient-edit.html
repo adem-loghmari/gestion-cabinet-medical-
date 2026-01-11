@@ -1,0 +1,166 @@
+<!-- Édition des informations patient -->
+<section class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+            <!-- Loader -->
+            <div *ngIf="loadingData" class="d-flex justify-content-center my-5">
+                <div class="spinner-border text-warning">
+                    <span class="visually-hidden">Chargement…</span>
+                </div>
+            </div>
+
+            <!-- Edit Form -->
+            <div *ngIf="!loadingData" class="card shadow-lg border-2 border-info rounded-4">
+                <div class="card-header bg-info text-white rounded-top-4">
+                                <h4 class="mb-0">
+                                    <i class="bi bi-person-gear"></i>
+                                    Mise à jour du dossier patient
+                                </h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form [formGroup]="editForm" (ngSubmit)="submitUpdate()">
+
+                        <!-- Identity -->
+                        <h6 class="text-muted mb-3">Informations générales</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Nom</label>
+                                <input class="form-control"
+                                       formControlName="lastName"
+                                       [class.is-invalid]="ctrl['lastName'].invalid && ctrl['lastName'].touched">
+
+                                <div class="invalid-feedback">
+                                    Le nom doit contenir au moins 2 caractères
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Prénom</label>
+                                <input class="form-control"
+                                       formControlName="firstName"
+                                       [class.is-invalid]="ctrl['firstName'].invalid && ctrl['firstName'].touched">
+
+                                <div class="invalid-feedback">
+                                    Le prénom est obligatoire
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Birth & Gender -->
+                        <h6 class="text-muted mb-3">Données personnelles</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Date de naissance</label>
+                                <input type="date"
+                                       class="form-control"
+                                       formControlName="birthDate"
+                                       [class.is-invalid]="ctrl['birthDate'].invalid && ctrl['birthDate'].touched">
+
+                                <div class="invalid-feedback">
+                                    Veuillez renseigner la date de naissance
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Genre</label>
+                                <select class="form-select"
+                                        formControlName="gender"
+                                        [class.is-invalid]="ctrl['gender'].invalid && ctrl['gender'].touched">
+                                    <option value="">Choisir...</option>
+                                    <option value="M">Homme</option>
+                                    <option value="F">Femme</option>
+                                </select>
+
+                                <div class="invalid-feedback">
+                                    Le genre est requis
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact -->
+                        <h6 class="text-muted mb-3">Coordonnées</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Téléphone</label>
+                                <input class="form-control"
+                                       formControlName="phone"
+                                       [class.is-invalid]="ctrl['phone'].invalid && ctrl['phone'].touched">
+
+                                <div class="invalid-feedback">
+                                    Numéro invalide
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Adresse email</label>
+                                <input type="email"
+                                       class="form-control"
+                                       formControlName="email"
+                                       [class.is-invalid]="ctrl['email'].invalid && ctrl['email'].touched">
+
+                                <div class="invalid-feedback">
+                                    Email incorrect
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="mb-4">
+                            <label class="form-label">Adresse complète</label>
+                            <textarea class="form-control"
+                                      rows="2"
+                                      formControlName="address"
+                                      [class.is-invalid]="ctrl['address'].invalid && ctrl['address'].touched">
+                            </textarea>
+
+                            <div class="invalid-feedback">
+                                L’adresse est obligatoire
+                            </div>
+                        </div>
+
+                        <!-- Medical info -->
+                        <h6 class="text-muted mb-3">Informations médicales</h6>
+                        <div class="mb-3">
+                            <label class="form-label">Antécédents</label>
+                            <textarea class="form-control"
+                                      rows="2"
+                                      formControlName="medicalHistory"
+                                      placeholder="Allergies, pathologies, traitements passés...">
+                            </textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Observations</label>
+                            <textarea class="form-control"
+                                      rows="2"
+                                      formControlName="notes"
+                                      placeholder="Commentaires complémentaires">
+                            </textarea>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="d-flex justify-content-end gap-2 pt-3 border-top border-2">
+                            <button type="button"
+                                    class="btn btn-outline-dark"
+                                    (click)="cancelEdit()"
+                                    [disabled]="saving">
+                                Annuler
+                            </button>
+
+                            <button type="submit"
+                                    class="btn btn-info"
+                                    [disabled]="saving">
+                                {{ saving ? 'Enregistrement…' : 'Sauvegarder' }}
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

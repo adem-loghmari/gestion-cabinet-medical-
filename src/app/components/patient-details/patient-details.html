@@ -1,0 +1,218 @@
+<div class="container py-3 bg-light">
+
+    <!-- Loading -->
+    <div *ngIf="isLoading" class="d-flex justify-content-center my-5">
+        <div class="spinner-border text-primary">
+            <span class="visually-hidden">Chargement...</span>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div *ngIf="!isLoading && currentPatient">
+
+        <!-- Actions -->
+        <div class="d-flex mb-3 gap-2">
+            <button class="btn btn-outline-secondary" (click)="navigateBack()">
+                <i class="bi bi-arrow-left"></i> Retour
+            </button>
+            <button class="btn btn-outline-primary" (click)="openEditPatient()">
+                <i class="bi bi-pencil-square"></i> Éditer
+            </button>
+            <button class="btn btn-outline-danger" (click)="removePatient()">
+                <i class="bi bi-x-circle"></i> Supprimer
+            </button>
+        </div>
+
+        <div class="row g-3">
+
+            <!-- Patient Summary -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-person"></i> Profil Patient
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">
+                                <strong>Nom :</strong>
+                                {{ currentPatient.prenom }} {{ currentPatient.nom }}
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Naissance :</strong>
+                                {{ currentPatient.dateNaissance | date:'dd/MM/yyyy' }}
+                                ({{ computeAge() }} ans)
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Genre :</strong>
+                                <span class="badge"
+                                    [ngClass]="currentPatient.sexe === 'M' ? 'bg-info' : 'bg-warning'">
+                                    {{ currentPatient.sexe === 'M' ? 'Homme' : 'Femme' }}
+                                </span>
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Téléphone :</strong> {{ currentPatient.telephone }}
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Email :</strong> {{ currentPatient.email }}
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Adresse :</strong> {{ currentPatient.adresse }}
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-clock-history"></i>
+                            Consultations ({{ appointments.length }})
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p *ngIf="appointments.length === 0" class="text-muted mb-0">
+                            Aucun rendez-vous trouvé
+                        </p>
+
+                        <div *ngFor="let appt of appointments" class="border rounded p-2 mb-2">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <strong>{{ appt.date | date:'dd/MM/yyyy' }}</strong>
+                                    – {{ appt.heure }}
+                                    <div class="small text-muted">{{ appt.motif }}</div>
+                                </div>
+                                <span class="badge"
+                                    [ngClass]="{
+                                        'bg-warning': appt.statut === 'PLANIFIE',
+                                        'bg-success': appt.statut === 'EFFECTUE',
+                                        'bg-danger': appt.statut === 'ANNULE'
+                                    }">
+                                    {{ appt.statut }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Treatments -->
+        <div class="card shadow-sm border-0 mt-4">
+            <div class="card-header bg-dark text-white d-flex justify-content-between">
+                <h5 class="mb-0">
+                    <i class="bi bi-prescription"></i>
+                    Traitements actifs ({{ activeTreatments.length }})
+                </h5>
+                <button class="btn btn-outline-light btn-sm" (click)="toggleTreatmentEditor()">
+                    <i class="bi"
+                        [ngClass]="showTreatmentForm ? 'bi-x-lg' : 'bi-plus-lg'"></i>
+                </button>
+            </div>
+
+            <div class="card-body">
+
+                <!-- Treatment Form -->
+                <div *ngIf="showTreatmentForm" class="bg-light border rounded p-3 mb-3">
+                    <h6 class="mb-3">
+                        {{ editingTreatment ? 'Modification' : 'Nouveau traitement' }}
+                    </h6>
+
+                    <form [formGroup]="treatmentForm" (ngSubmit)="submitTreatment()">
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <input class="form-control border-primary"
+                                    placeholder="Nom du médicament"
+                                    formControlName="drug">
+                            </div>
+                            <div class="col-md-6">
+                                <input class="form-control border-primary"
+                                    placeholder="Dosage"
+                                    formControlName="dosage">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="date"
+                                    class="form-control border-primary"
+                                    formControlName="start">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="date"
+                                    class="form-control border-primary"
+                                    formControlName="end">
+                            </div>
+                        </div>
+
+                        <div class="text-end mt-3">
+                            <button type="button"
+                                class="btn btn-outline-secondary me-2"
+                                (click)="toggleTreatmentEditor()">
+                                Annuler
+                            </button>
+                            <button type="submit"
+                                class="btn btn-dark"
+                                [disabled]="treatmentForm.invalid || savingTreatment">
+                                {{ savingTreatment ? 'Sauvegarde...' : 'Valider' }}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Treatment List -->
+                <p *ngIf="activeTreatments.length === 0" class="text-muted">
+                    Aucun traitement enregistré
+                </p>
+
+                <div *ngIf="activeTreatments.length > 0" class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Médicament</th>
+                                <th>Dosage</th>
+                                <th>Période</th>
+                                <th>État</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let tr of activeTreatments">
+                                <td><strong>{{ tr.medicament }}</strong></td>
+                                <td>{{ tr.posologie }}</td>
+                                <td>
+                                    {{ tr.dateDebut | date:'dd/MM/yyyy' }} →
+                                    {{ tr.dateFin | date:'dd/MM/yyyy' }}
+                                </td>
+                                <td>
+                                    <span class="badge"
+                                        [ngClass]="{
+                                            'bg-primary': getTreatmentState(tr) === 'En cours',
+                                            'bg-secondary': getTreatmentState(tr) === 'Terminé',
+                                            'bg-info': getTreatmentState(tr) === 'À venir'
+                                        }">
+                                        {{ getTreatmentState(tr) }}
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-primary me-1"
+                                        (click)="editTreatment(tr)">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger"
+                                        (click)="removeTreatment(tr)">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

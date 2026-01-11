@@ -1,0 +1,124 @@
+<!-- Composant Liste des Patients -->
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3><i class="bi bi-people-fill"></i> Gestion des Patients</h3>
+                </div>
+                <div class="card-body">
+
+                    <!-- Barre de recherche et filtres -->
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                <input type="text" class="form-control" placeholder="Rechercher par nom ou prénom..."
+                                    [(ngModel)]="searchTerm" (keyup.enter)="onSearch()">
+                                <button class="btn btn-primary" (click)="onSearch()">
+                                    Rechercher
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <select class="form-select" [(ngModel)]="selectedSexe" (change)="onFilterBySexe()">
+                                <option value="">Tous les sexes</option>
+                                <option value="M">Masculin</option>
+                                <option value="F">Féminin</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <button class="btn btn-secondary" (click)="resetFilters()">
+                                <i class="bi bi-arrow-clockwise"></i> Réinitialiser
+                            </button>
+                        </div>
+
+                        <div class="col-md-3 text-end">
+                            <button class="btn btn-success" (click)="addNewPatient()">
+                                <i class="bi bi-plus-circle"></i> Nouveau Patient
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Gestion des états (LOADING, LOADED, ERROR) -->
+                    <ng-container *ngIf="patients$ | async as result">
+
+                        <!-- État LOADING - Affichage du spinner -->
+                        <div *ngIf="result.dataState === DataStateEnum.LOADING" class="spinner-container">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Chargement...</span>
+                            </div>
+                        </div>
+
+                        <!-- État ERROR - Affichage du message d'erreur -->
+                        <div *ngIf="result.dataState === DataStateEnum.ERROR" class="alert alert-danger" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <strong>Erreur!</strong> {{ result.errorMessage }}
+                        </div>
+
+                        <!-- État LOADED - Affichage du tableau des patients -->
+                        <div *ngIf="result.dataState === DataStateEnum.LOADED">
+
+                            <!-- Message si aucun patient trouvé -->
+                            <div *ngIf="result.data && result.data.length === 0" class="alert alert-info">
+                                <i class="bi bi-info-circle"></i> Aucun patient trouvé.
+                            </div>
+
+                            <!-- Tableau des patients -->
+                            <div *ngIf="result.data && result.data.length > 0" class="table-responsive">
+                                <table class="table table-striped table-hover">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Nom</th>
+                                            <th>Prénom</th>
+                                            <th>Date de Naissance</th>
+                                            <th>Sexe</th>
+                                            <th>Téléphone</th>
+                                            <th>Email</th>
+                                            <th class="text-center">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let patient of result.data" class="fade-in">
+                                            <td>{{ patient.id }}</td>
+                                            <td>{{ patient.nom }}</td>
+                                            <td>{{ patient.prenom }}</td>
+                                            <td>{{ patient.dateNaissance | date:'dd/MM/yyyy' }}</td>
+                                            <td>
+                                                <span class="badge"
+                                                    [ngClass]="patient.sexe === 'M' ? 'bg-info' : 'bg-warning'">
+                                                    {{ patient.sexe === 'M' ? 'Masculin' : 'Féminin' }}
+                                                </span>
+                                            </td>
+                                            <td>{{ patient.telephone }}</td>
+                                            <td>{{ patient.email }}</td>
+                                            <td class="text-center">
+                                                <button class="btn btn-sm btn-info" (click)="viewDetails(patient.id!)"
+                                                    title="Voir les détails">
+                                                    <i class="bi bi-eye"></i> Détails
+                                                </button>
+                                                <button class="btn btn-sm btn-warning"
+                                                    (click)="editPatient(patient.id!)" title="Modifier">
+                                                    <i class="bi bi-pencil"></i> Modifier
+                                                </button>
+                                                <button class="btn btn-sm btn-danger" (click)="deletePatient(patient)"
+                                                    title="Supprimer">
+                                                    <i class="bi bi-trash"></i> Supprimer
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </ng-container>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

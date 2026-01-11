@@ -1,0 +1,252 @@
+{
+  "patients": [
+    {
+      "id": "1",
+      "nom": "Alami",
+      "prenom": "Fatima",
+      "dateNaissance": "1972-08-14",
+      "sexe": "F",
+      "telephone": "0601122334",
+      "email": "fatima.alami@email.com",
+      "adresse": "3 Rue des Oliviers, 13001 Marseille",
+      "groupeSanguin": "A+",
+      "allergies": ["Pénicilline", "Pollen"]
+    },
+    {
+      "id": "2",
+      "nom": "Schmidt",
+      "prenom": "Lucas",
+      "dateNaissance": "1988-12-03",
+      "sexe": "M",
+      "telephone": "0612233445",
+      "email": "lucas.schmidt@email.com",
+      "adresse": "14 Avenue de la Liberté, 67000 Strasbourg",
+      "groupeSanguin": "O-",
+      "allergies": ["Aucune"]
+    },
+    {
+      "id": "3",
+      "nom": "Dupont",
+      "prenom": "Élise",
+      "dateNaissance": "1995-04-22",
+      "sexe": "F",
+      "telephone": "0623344556",
+      "email": "elise.dupont@email.com",
+      "adresse": "7 Rue du Commerce, 69002 Lyon",
+      "groupeSanguin": "B+",
+      "allergies": ["Arachides", "Latex"]
+    },
+    {
+      "id": "4",
+      "nom": "Kowalski",
+      "prenom": "Anna",
+      "dateNaissance": "1980-11-05",
+      "sexe": "F",
+      "telephone": "0634455667",
+      "email": "anna.kowalski@email.com",
+      "adresse": "22 Boulevard Voltaire, 59000 Lille",
+      "groupeSanguin": "AB+",
+      "allergies": ["Iode", "Moisissures"]
+    },
+    {
+      "id": "5",
+      "nom": "Nguyen",
+      "prenom": "Thomas",
+      "dateNaissance": "1975-06-30",
+      "sexe": "M",
+      "telephone": "0645566778",
+      "email": "thomas.nguyen@email.com",
+      "adresse": "9 Rue de la République, 33000 Bordeaux",
+      "groupeSanguin": "A-",
+      "allergies": ["Sulfamides"]
+    },
+    {
+      "id": "6",
+      "nom": "Garcia",
+      "prenom": "Miguel",
+      "dateNaissance": "1999-02-17",
+      "sexe": "M",
+      "telephone": "0656677889",
+      "email": "miguel.garcia@email.com",
+      "adresse": "18 Cours Mirabeau, 13100 Aix-en-Provence",
+      "groupeSanguin": "O+",
+      "allergies": ["Aucune"]
+    },
+    {
+      "id": "7",
+      "nom": "Petit",
+      "prenom": "Camille",
+      "dateNaissance": "2010-09-11",
+      "sexe": "F",
+      "telephone": "0667788990",
+      "email": "camille.petit@parentmail.com",
+      "adresse": "5 Allée des Cerisiers, 31000 Toulouse",
+      "groupeSanguin": "B-",
+      "allergies": ["Lait", "Œufs"]
+    }
+  ],
+  "rendezVous": [
+    {
+      "id": "1",
+      "patientId": "1",
+      "date": "2025-02-10",
+      "heure": "10:15",
+      "motif": "Suivi diabète type 2",
+      "statut": "PLANIFIE",
+      "type": "Suivi chronique",
+      "duree": 30
+    },
+    {
+      "id": "2",
+      "patientId": "2",
+      "date": "2025-02-12",
+      "heure": "14:00",
+      "motif": "Entorse cheville - contrôle radiologie",
+      "statut": "PLANIFIE",
+      "type": "Consultation urgence",
+      "duree": 20
+    },
+    {
+      "id": "3",
+      "patientId": "3",
+      "date": "2025-02-05",
+      "heure": "09:30",
+      "motif": "Vaccin HPV - 2ème dose",
+      "statut": "EFFECTUE",
+      "type": "Vaccination",
+      "duree": 15
+    },
+    {
+      "id": "4",
+      "patientId": "4",
+      "date": "2025-01-28",
+      "heure": "16:45",
+      "motif": "Première consultation grossesse",
+      "statut": "EFFECTUE",
+      "type": "Consultation spécialisée",
+      "duree": 45
+    },
+    {
+      "id": "5",
+      "patientId": "5",
+      "date": "2025-01-20",
+      "heure": "11:20",
+      "motif": "Patient a annulé - déplacement professionnel",
+      "statut": "ANNULE",
+      "type": "Contrôle tension",
+      "duree": 20
+    },
+    {
+      "id": "6",
+      "patientId": "6",
+      "date": "2025-02-15",
+      "heure": "08:00",
+      "motif": "Bilan sportif annuel",
+      "statut": "PLANIFIE",
+      "type": "Bilan médical",
+      "duree": 40
+    },
+    {
+      "id": "7",
+      "patientId": "7",
+      "date": "2025-02-03",
+      "heure": "13:30",
+      "motif": "Otite suppurée - renouvellement antibiotiques",
+      "statut": "EFFECTUE",
+      "type": "Consultation pédiatrique",
+      "duree": 25
+    },
+    {
+      "id": "8",
+      "patientId": "1",
+      "date": "2025-03-01",
+      "heure": "10:00",
+      "motif": "Contrôle HbA1c",
+      "statut": "PLANIFIE",
+      "type": "Suivi chronique",
+      "duree": 20
+    }
+  ],
+  "traitements": [
+    {
+      "id": "1",
+      "patientId": "1",
+      "medicament": "Metformine 850mg",
+      "posologie": "1 comprimé matin et soir",
+      "dateDebut": "2024-06-15",
+      "dateFin": "2025-06-15",
+      "statut": "En cours",
+      "raison": "Diabète type 2"
+    },
+    {
+      "id": "2",
+      "patientId": "2",
+      "medicament": "Ibuprofène 400mg",
+      "posologie": "1 comprimé toutes les 8 heures si douleur",
+      "dateDebut": "2025-01-30",
+      "dateFin": "2025-02-06",
+      "statut": "Terminé",
+      "raison": "Entorse cheville gauche"
+    },
+    {
+      "id": "3",
+      "patientId": "3",
+      "medicament": "Vaccin HPV (Gardasil 9)",
+      "posologie": "1 injection - dose 2/3",
+      "dateDebut": "2025-02-05",
+      "dateFin": "2025-02-05",
+      "statut": "Terminé",
+      "raison": "Vaccination prévention cancer du col"
+    },
+    {
+      "id": "4",
+      "patientId": "4",
+      "medicament": "Acide folique 400μg",
+      "posologie": "1 comprimé par jour",
+      "dateDebut": "2025-01-28",
+      "dateFin": "2025-10-28",
+      "statut": "En cours",
+      "raison": "Complément grossesse"
+    },
+    {
+      "id": "5",
+      "patientId": "5",
+      "medicament": "Amlodipine 5mg",
+      "posologie": "1 comprimé par jour le matin",
+      "dateDebut": "2023-03-10",
+      "dateFin": "2026-03-10",
+      "statut": "En cours",
+      "raison": "Hypertension artérielle"
+    },
+    {
+      "id": "6",
+      "patientId": "6",
+      "medicament": "Vitamine D3 1000 UI",
+      "posologie": "1 comprimé par jour",
+      "dateDebut": "2024-11-01",
+      "dateFin": "2025-05-01",
+      "statut": "En cours",
+      "raison": "Carence hivernale"
+    },
+    {
+      "id": "7",
+      "patientId": "7",
+      "medicament": "Amoxicilline 500mg",
+      "posologie": "1 comprimé 3 fois par jour pendant 7 jours",
+      "dateDebut": "2025-02-03",
+      "dateFin": "2025-02-10",
+      "statut": "En cours",
+      "raison": "Otite moyenne aiguë"
+    },
+    {
+      "id": "8",
+      "patientId": "1",
+      "medicament": "Atorvastatine 20mg",
+      "posologie": "1 comprimé le soir",
+      "dateDebut": "2024-08-20",
+      "dateFin": "2025-08-20",
+      "statut": "En cours",
+      "raison": "Hypercholestérolémie associée au diabète"
+    }
+  ]
+}

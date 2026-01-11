@@ -1,0 +1,199 @@
+<!-- Gestion des rendez-vous -->
+<div class="container-fluid bg-light py-3">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">
+                        <i class="bi bi-calendar-check-fill"></i>
+                        Gestion des Rendez-vous
+                    </h3>
+                </div>
+
+                <div class="card-body">
+
+                    <!-- Barre d'actions -->
+                    <div class="row mb-3 align-items-center">
+                        <div class="col-md-3">
+                            <select class="form-select border-primary"
+                                    [(ngModel)]="selectedStatut"
+                                    (change)="onFilterByStatut()">
+                                <option value="">Tous les statuts</option>
+                                <option value="PLANIFIE">Planifiés</option>
+                                <option value="EFFECTUE">Effectués</option>
+                                <option value="ANNULE">Annulés</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-9 text-end">
+                            <button class="btn btn-primary"
+                                    (click)="toggleForm()">
+                                <i class="bi"
+                                   [ngClass]="showForm ? 'bi-x-circle' : 'bi-plus-circle'"></i>
+                                {{ showForm ? 'Annuler' : 'Nouveau Rendez-vous' }}
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Formulaire d'ajout -->
+                    <div *ngIf="showForm" class="card mb-3 border-primary bg-white shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">
+                                Ajouter un Rendez-vous
+                            </h5>
+
+                            <form [formGroup]="rendezVousForm" (ngSubmit)="onSubmit()">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Patient *</label>
+                                        <select class="form-select border-primary"
+                                                formControlName="patientId"
+                                                [class.is-invalid]="f['patientId'].invalid && f['patientId'].touched">
+                                            <option value="">Sélectionnez un patient...</option>
+                                            <option *ngFor="let patient of patients"
+                                                    [value]="patient.id">
+                                                {{ patient.prenom }} {{ patient.nom }}
+                                            </option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            Veuillez sélectionner un patient
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Date *</label>
+                                        <input type="date"
+                                               class="form-control border-primary"
+                                               formControlName="date"
+                                               [class.is-invalid]="f['date'].invalid && f['date'].touched">
+                                        <div class="invalid-feedback">
+                                            La date est requise
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2 mb-3">
+                                        <label class="form-label">Heure *</label>
+                                        <input type="time"
+                                               class="form-control border-primary"
+                                               formControlName="heure"
+                                               [class.is-invalid]="f['heure'].invalid && f['heure'].touched">
+                                        <div class="invalid-feedback">
+                                            L'heure est requise
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Statut</label>
+                                        <select class="form-select border-primary"
+                                                formControlName="statut">
+                                            <option value="PLANIFIE">Planifié</option>
+                                            <option value="EFFECTUE">Effectué</option>
+                                            <option value="ANNULE">Annulé</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Motif *</label>
+                                    <input type="text"
+                                           class="form-control border-primary"
+                                           formControlName="motif"
+                                           placeholder="Motif de la consultation"
+                                           [class.is-invalid]="f['motif'].invalid && f['motif'].touched">
+                                    <div class="invalid-feedback">
+                                        Le motif est requis
+                                    </div>
+                                </div>
+
+                                <button type="submit"
+                                        class="btn btn-primary"
+                                        [disabled]="isSubmitting">
+                                    <i class="bi bi-check-circle"></i>
+                                    {{ isSubmitting ? 'Ajout en cours...' : 'Ajouter' }}
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Liste des rendez-vous -->
+                    <ng-container *ngIf="rendezVous$ | async as result">
+
+                        <div *ngIf="result.dataState === DataStateEnum.LOADING"
+                             class="d-flex justify-content-center my-4">
+                            <div class="spinner-border text-primary"></div>
+                        </div>
+
+                        <div *ngIf="result.dataState === DataStateEnum.ERROR"
+                             class="alert alert-danger">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <strong>Erreur!</strong> {{ result.errorMessage }}
+                        </div>
+
+                        <div *ngIf="result.dataState === DataStateEnum.LOADED">
+
+                            <div *ngIf="result.data?.length === 0"
+                                 class="alert alert-secondary">
+                                <i class="bi bi-info-circle"></i>
+                                Aucun rendez-vous trouvé.
+                            </div>
+
+                            <div *ngIf="result.data?.length > 0"
+                                 class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead class="table-primary">
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Patient</th>
+                                            <th>Date</th>
+                                            <th>Heure</th>
+                                            <th>Motif</th>
+                                            <th>Statut</th>
+                                            <th class="text-center">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let rdv of result.data">
+                                            <td>{{ rdv.id }}</td>
+                                            <td>{{ getPatientName(rdv.patientId) }}</td>
+                                            <td>{{ rdv.date | date:'dd/MM/yyyy' }}</td>
+                                            <td>{{ rdv.heure }}</td>
+                                            <td>{{ rdv.motif }}</td>
+                                            <td>
+                                                <span class="badge"
+                                                      [ngClass]="{
+                                                        'bg-primary': rdv.statut === 'PLANIFIE',
+                                                        'bg-success': rdv.statut === 'EFFECTUE',
+                                                        'bg-danger': rdv.statut === 'ANNULE'
+                                                      }">
+                                                    {{ rdv.statut }}
+                                                </span>
+                                            </td>
+                                            <td class="text-center">
+                                                <button *ngIf="rdv.statut === 'PLANIFIE'"
+                                                        class="btn btn-sm btn-outline-success me-1"
+                                                        (click)="changeStatut(rdv, StatutRendezVous.EFFECTUE)">
+                                                    <i class="bi bi-check-circle"></i>
+                                                </button>
+                                                <button *ngIf="rdv.statut === 'PLANIFIE'"
+                                                        class="btn btn-sm btn-outline-warning me-1"
+                                                        (click)="changeStatut(rdv, StatutRendezVous.ANNULE)">
+                                                    <i class="bi bi-x-circle"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline-danger"
+                                                        (click)="deleteRendezVous(rdv)">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </ng-container>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,220 @@
+<div class="container-fluid py-5">
+  <div class="row">
+    <div class="col-lg-6 mx-auto">
+      <div class="card shadow-lg border-2 border-success rounded-4">
+
+        <div class="card-header bg-success text-white rounded-top-4">
+          <h2 class="mb-0">
+            <i class="bi bi-person-fill-add"></i> Register New Patient
+          </h2>
+        </div>
+
+        <div class="card-body p-5">
+          <form [formGroup]="patientForm" (ngSubmit)="onSubmit()">
+
+            <!-- Contact Details -->
+            <h5 class="text-muted mb-3">Contact Details</h5>
+
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">
+                  Email <span class="text-success">*</span>
+                </label>
+                <input
+                  type="email"
+                  class="form-control"
+                  formControlName="email"
+                  placeholder="patient@email.com"
+                  [class.is-invalid]="f.email.invalid && f.email.touched"
+                />
+
+                @if (f.email.invalid && f.email.touched) {
+                  <div class="invalid-feedback">
+                    @if (f.email.errors?.required) {
+                      <div>Email is required</div>
+                    }
+                    @if (f.email.errors?.email) {
+                      <div>Please enter a valid email</div>
+                    }
+                  </div>
+                }
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">
+                  Phone <span class="text-success">*</span>
+                </label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  formControlName="telephone"
+                  placeholder="06XXXXXXXX"
+                  [class.is-invalid]="f.telephone.invalid && f.telephone.touched"
+                />
+
+                @if (f.telephone.invalid && f.telephone.touched) {
+                  <div class="invalid-feedback">
+                    @if (f.telephone.errors?.required) {
+                      <div>Phone is required</div>
+                    }
+                    @if (f.telephone.errors?.pattern) {
+                      <div>Invalid format (e.g. 06XXXXXXXX)</div>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+
+            <!-- Personal Information -->
+            <h5 class="text-muted mb-3">Personal Information</h5>
+
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">
+                  First Name <span class="text-success">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="prenom"
+                  [class.is-invalid]="f.prenom.invalid && f.prenom.touched"
+                />
+
+                @if (f.prenom.invalid && f.prenom.touched) {
+                  <div class="invalid-feedback">
+                    @if (f.prenom.errors?.required) {
+                      <div>First name is required</div>
+                    }
+                    @if (f.prenom.errors?.minlength) {
+                      <div>Minimum 2 characters</div>
+                    }
+                  </div>
+                }
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">
+                  Last Name <span class="text-success">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="nom"
+                  [class.is-invalid]="f.nom.invalid && f.nom.touched"
+                />
+
+                @if (f.nom.invalid && f.nom.touched) {
+                  <div class="invalid-feedback">
+                    @if (f.nom.errors?.required) {
+                      <div>Last name is required</div>
+                    }
+                    @if (f.nom.errors?.minlength) {
+                      <div>Minimum 2 characters</div>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">
+                  Birth Date <span class="text-success">*</span>
+                </label>
+                <input
+                  type="date"
+                  class="form-control"
+                  formControlName="dateNaissance"
+                  [class.is-invalid]="f.dateNaissance.invalid && f.dateNaissance.touched"
+                />
+
+                @if (f.dateNaissance.invalid && f.dateNaissance.touched) {
+                  <div class="invalid-feedback">
+                    Birth date is required
+                  </div>
+                }
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">
+                  Gender <span class="text-success">*</span>
+                </label>
+                <select
+                  class="form-select"
+                  formControlName="sexe"
+                  [class.is-invalid]="f.sexe.invalid && f.sexe.touched"
+                >
+                  <option value="">Select gender...</option>
+                  <option value="M">Male</option>
+                  <option value="F">Female</option>
+                </select>
+
+                @if (f.sexe.invalid && f.sexe.touched) {
+                  <div class="invalid-feedback">
+                    Gender is required
+                  </div>
+                }
+              </div>
+            </div>
+
+            <!-- Address -->
+            <h5 class="text-muted mb-3">Address</h5>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold">
+                Street Address <span class="text-success">*</span>
+              </label>
+              <textarea
+                class="form-control"
+                rows="2"
+                formControlName="adresse"
+                [class.is-invalid]="f.adresse.invalid && f.adresse.touched"
+              ></textarea>
+
+              @if (f.adresse.invalid && f.adresse.touched) {
+                <div class="invalid-feedback">
+                  Address is required
+                </div>
+              }
+            </div>
+
+            <!-- Medical -->
+            <h5 class="text-muted mb-3">Medical History</h5>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold">Medical History</label>
+              <textarea class="form-control" rows="2" formControlName="antecedents"></textarea>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold">Additional Notes</label>
+              <textarea class="form-control" rows="2" formControlName="remarques"></textarea>
+            </div>
+
+            <!-- Actions -->
+            <div class="d-flex gap-3 justify-content-end pt-3 border-top border-2">
+              <button
+                type="button"
+                class="btn btn-outline-dark px-4"
+                (click)="onCancel()"
+                [disabled]="isSubmitting"
+              >
+                <i class="bi bi-arrow-left"></i> Back
+              </button>
+
+              <button
+                type="submit"
+                class="btn btn-success px-5"
+                [disabled]="isSubmitting"
+              >
+                <i class="bi bi-plus-lg"></i>
+                {{ isSubmitting ? 'Saving...' : 'Create Record' }}
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+/* Styles globaux de l'application */
+
+/* Import de Bootstrap Icons pour les icônes */
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css');
+
+/* Style pour le corps de la page */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Styles pour les spinners de chargement */
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+/* Styles pour les messages d'alerte */
+.alert {
+  margin-top: 20px;
+}
+
+/* Styles pour les cartes */
+.card {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+/* Styles pour les boutons */
+.btn {
+  margin-right: 5px;
+}
+
+/* Styles pour les tableaux */
+.table {
+  background-color: white;
+}
+
+/* Styles pour les badges */
+.badge {
+  font-size: 0.85em;
+  padding: 0.4em 0.6em;
+}
+
+/* Animation pour les éléments qui apparaissent */
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
